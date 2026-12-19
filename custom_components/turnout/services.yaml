@@ -1,0 +1,12 @@
+send_test_notification:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: turnout
+refresh:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: turnout

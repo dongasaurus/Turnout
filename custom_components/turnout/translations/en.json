@@ -1,0 +1,206 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up a TurnOut alert area",
+        "description": "TurnOut watches the public VicEmergency feed and tells you about CFA and VICSES incidents near a place you choose. It is a supplementary source of information only and does not replace official volunteer paging or alerting.",
+        "data": {
+          "name": "Name for this area",
+          "location_mode": "Measure distance from",
+          "radius_km": "Alert radius",
+          "agencies": "Agencies",
+          "include_warnings": "Include public warnings (Advice, Watch and Act, Emergency Warning)"
+        },
+        "data_description": {
+          "name": "For example Home, Brigade station or SES unit.",
+          "radius_km": "Incidents further away than this are ignored."
+        }
+      },
+      "custom_location": {
+        "title": "Choose a location",
+        "description": "Drag the pin to the place alerts should be measured from, such as the brigade station or SES unit.",
+        "data": { "location": "Location" }
+      },
+      "entity_location": {
+        "title": "Follow a zone, person or tracker",
+        "description": "Alerts are measured from this entity's current position. Pick a zone for a fixed place, or a person to follow them around.",
+        "data": { "location_entity": "Entity" }
+      },
+      "notifications": {
+        "title": "Notifications",
+        "description": "Choose who gets notified. Pick a phone (mobile_app_...) to get coloured agency icons. You can change everything later in Configure.",
+        "data": {
+          "notify_targets": "Send notifications to",
+          "fire_district": "Fire weather district"
+        },
+        "data_description": {
+          "fire_district": "Used for the Fire Danger Rating and Total Fire Ban sensors. This is a best guess from your location, please check it."
+        }
+      }
+    },
+    "error": {
+      "no_agencies": "Pick at least one agency.",
+      "no_categories": "Pick at least one type of incident.",
+      "entity_required": "Pick an entity to follow."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TurnOut settings",
+        "menu_options": {
+          "area": "Alert area",
+          "filters": "What to alert on",
+          "notifications": "Notifications"
+        }
+      },
+      "area": {
+        "title": "Alert area",
+        "data": {
+          "location_mode": "Measure distance from",
+          "location": "Custom location (used when set to a custom location)",
+          "location_entity": "Entity to follow (used when set to a zone, person or tracker)",
+          "radius_km": "Alert radius",
+          "fire_district": "Fire weather district"
+        }
+      },
+      "filters": {
+        "title": "What to alert on",
+        "data": {
+          "agencies": "Agencies",
+          "categories": "Incident types",
+          "include_warnings": "Include public warnings",
+          "min_warning_level": "Lowest warning level to include",
+          "include_controlled": "Include incidents that are under control",
+          "include_finished": "Include incidents marked safe or complete",
+          "include_planned_burns": "Include planned burns"
+        }
+      },
+      "notifications": {
+        "title": "Notifications",
+        "data": {
+          "notify_targets": "Send notifications to",
+          "notify_new": "Notify about new incidents and warnings",
+          "notify_escalation": "Notify when an incident or warning gets worse",
+          "notify_closed": "Notify when an incident is over",
+          "critical_warnings": "Emergency Warnings break through Do Not Disturb (iPhone critical alert)",
+          "max_per_update": "Most notifications per update (the rest are grouped into one summary)",
+          "quiet_start": "Quiet hours start",
+          "quiet_end": "Quiet hours end",
+          "persistent_notification": "Also show in Home Assistant notifications",
+          "scan_interval": "Check the feed every"
+        },
+        "data_description": {
+          "notify_closed": "Handy for family: a sign the volunteer may soon be on the way home.",
+          "quiet_start": "During quiet hours only Watch and Act and Emergency Warnings are sent. Leave both empty to turn quiet hours off."
+        }
+      }
+    },
+    "error": {
+      "no_agencies": "Pick at least one agency.",
+      "no_categories": "Pick at least one type of incident.",
+      "entity_required": "Pick an entity to follow."
+    }
+  },
+  "selector": {
+    "location_mode": {
+      "options": {
+        "home": "Home Assistant home location",
+        "custom": "A custom location on the map",
+        "entity": "A zone, person or device tracker"
+      }
+    },
+    "agencies": {
+      "options": {
+        "cfa": "CFA (Country Fire Authority)",
+        "ses": "VICSES (Victoria State Emergency Service)",
+        "frv": "FRV (Fire Rescue Victoria)",
+        "ffmv": "Forest Fire Management Victoria",
+        "esta": "Triple Zero Victoria (calls not yet assigned to an agency)"
+      }
+    },
+    "categories": {
+      "options": {
+        "fire": "Fire and alarms",
+        "flood": "Flood",
+        "storm": "Storm, tree down and building damage",
+        "rescue": "Rescue and accidents",
+        "hazmat": "Hazardous materials",
+        "medical": "Medical assist",
+        "other": "Other"
+      }
+    },
+    "min_warning_level": {
+      "options": {
+        "advice": "Advice",
+        "watch_and_act": "Watch and Act",
+        "emergency_warning": "Emergency Warning"
+      }
+    },
+    "fire_district": {
+      "options": {
+        "none": "Don't track Fire Danger Rating",
+        "mallee": "Mallee",
+        "wimmera": "Wimmera",
+        "south_west": "South West",
+        "northern_country": "Northern Country",
+        "north_central": "North Central",
+        "central": "Central",
+        "north_east": "North East",
+        "west_and_south_gippsland": "West and South Gippsland",
+        "east_gippsland": "East Gippsland"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "active_incident": { "name": "Active incident" },
+      "warning_active": { "name": "Warning in area" },
+      "total_fire_ban": { "name": "Total Fire Ban today" }
+    },
+    "event": {
+      "alert": {
+        "name": "Alert",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_incident": "New incident",
+              "escalated": "Escalated",
+              "new_warning": "New warning",
+              "closed": "Closed"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "incidents": { "name": "Incidents", "unit_of_measurement": "incidents" },
+      "agency_incidents": { "name": "{agency} incidents", "unit_of_measurement": "incidents" },
+      "nearest_incident": { "name": "Nearest incident" },
+      "warnings": { "name": "Warnings", "unit_of_measurement": "warnings" },
+      "fire_danger_rating": { "name": "Fire Danger Rating today" }
+    },
+    "switch": {
+      "notifications": { "name": "Notifications" }
+    }
+  },
+  "services": {
+    "send_test_notification": {
+      "name": "Send test notification",
+      "description": "Sends a sample CFA and VICSES notification to your chosen targets, so you can check how they look.",
+      "fields": {
+        "config_entry_id": { "name": "Alert area", "description": "Leave empty for every TurnOut area." }
+      }
+    },
+    "refresh": {
+      "name": "Refresh",
+      "description": "Check the VicEmergency feed now.",
+      "fields": {
+        "config_entry_id": { "name": "Alert area", "description": "Leave empty for every TurnOut area." }
+      }
+    }
+  },
+  "exceptions": {
+    "no_entries": { "message": "No TurnOut alert area is set up." }
+  }
+}
