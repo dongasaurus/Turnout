@@ -1,0 +1,691 @@
+{
+ "type": "FeatureCollection",
+ "properties": {
+  "lastUpdated": "2026-12-19T23:12:25.399Z",
+  "conditions": {
+   "fdr": {
+    "East Gippsland": "MODERATE",
+    "West and South Gippsland": "MODERATE",
+    "North East": "MODERATE",
+    "Central": "MODERATE",
+    "North Central": "MODERATE",
+    "Northern Country": "MODERATE",
+    "South West": "MODERATE",
+    "Wimmera": "HIGH",
+    "Mallee": "HIGH"
+   },
+   "tfb": {
+    "East Gippsland": "NO - RESTRICTIONS MAY APPLY",
+    "West and South Gippsland": "NO - RESTRICTIONS MAY APPLY",
+    "North East": "NO - RESTRICTIONS MAY APPLY",
+    "Central": "NO - RESTRICTIONS MAY APPLY",
+    "North Central": "NO - RESTRICTIONS MAY APPLY",
+    "Northern Country": "NO - RESTRICTIONS MAY APPLY",
+    "South West": "NO - RESTRICTIONS MAY APPLY",
+    "Wimmera": "NO - RESTRICTIONS MAY APPLY",
+    "Mallee": "NO - RESTRICTIONS MAY APPLY"
+   },
+   "forecasts": [
+    {
+     "fdr": {
+      "East Gippsland": "MODERATE",
+      "West and South Gippsland": "MODERATE",
+      "North East": "MODERATE",
+      "Central": "MODERATE",
+      "North Central": "MODERATE",
+      "Northern Country": "MODERATE",
+      "South West": "MODERATE",
+      "Wimmera": "HIGH",
+      "Mallee": "HIGH"
+     },
+     "tfb": {
+      "East Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "West and South Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "North East": "NO - RESTRICTIONS MAY APPLY",
+      "Central": "NO - RESTRICTIONS MAY APPLY",
+      "North Central": "NO - RESTRICTIONS MAY APPLY",
+      "Northern Country": "NO - RESTRICTIONS MAY APPLY",
+      "South West": "NO - RESTRICTIONS MAY APPLY",
+      "Wimmera": "NO - RESTRICTIONS MAY APPLY",
+      "Mallee": "NO - RESTRICTIONS MAY APPLY"
+     },
+     "date": "2026-12-19T13:00:00.000Z",
+     "heat": {
+      "Mallee": "Not Declared",
+      "Wimmera": "Declared",
+      "Northern Country": "Declared",
+      "North East": "Declared",
+      "East Gippsland": "Declared",
+      "West and South Gippsland": "Declared",
+      "Central": "Declared",
+      "North Central": "Declared",
+      "South West": "Declared"
+     },
+     "asthma": {
+      "Mallee": "Minor",
+      "Wimmera": "Minor",
+      "Northern Country": "Minor",
+      "North East": "Minor",
+      "East Gippsland": "Minor",
+      "West and South Gippsland": "Minor",
+      "Central": "Minor",
+      "North Central": "Minor",
+      "South West": "Minor"
+     }
+    },
+    {
+     "fdr": {
+      "East Gippsland": "MODERATE",
+      "West and South Gippsland": "MODERATE",
+      "North East": "MODERATE",
+      "Central": "MODERATE",
+      "North Central": "MODERATE",
+      "Northern Country": "MODERATE",
+      "South West": "MODERATE",
+      "Wimmera": "HIGH",
+      "Mallee": "HIGH"
+     },
+     "tfb": {
+      "East Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "West and South Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "North East": "NO - RESTRICTIONS MAY APPLY",
+      "Central": "NO - RESTRICTIONS MAY APPLY",
+      "North Central": "NO - RESTRICTIONS MAY APPLY",
+      "Northern Country": "NO - RESTRICTIONS MAY APPLY",
+      "South West": "NO - RESTRICTIONS MAY APPLY",
+      "Wimmera": "NO - RESTRICTIONS MAY APPLY",
+      "Mallee": "NO - RESTRICTIONS MAY APPLY"
+     },
+     "date": "2026-12-20T13:00:00.000Z",
+     "heat": {
+      "Mallee": "Not Declared",
+      "Wimmera": "Not Declared",
+      "Northern Country": "Not Declared",
+      "North East": "Not Declared",
+      "East Gippsland": "Not Declared",
+      "West and South Gippsland": "Not Declared",
+      "Central": "Not Declared",
+      "North Central": "Not Declared",
+      "South West": "Not Declared"
+     },
+     "asthma": {
+      "Mallee": "Minor",
+      "Wimmera": "Minor",
+      "Northern Country": "Minor",
+      "North East": "Minor",
+      "East Gippsland": "Minor",
+      "West and South Gippsland": "Minor",
+      "Central": "Minor",
+      "North Central": "Minor",
+      "South West": "Minor"
+     }
+    },
+    {
+     "fdr": {
+      "East Gippsland": "HIGH",
+      "West and South Gippsland": "HIGH",
+      "North East": "HIGH",
+      "Central": "HIGH",
+      "North Central": "HIGH",
+      "Northern Country": "HIGH",
+      "South West": "HIGH",
+      "Wimmera": "EXTREME",
+      "Mallee": "EXTREME"
+     },
+     "tfb": {
+      "East Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "West and South Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "North East": "NO - RESTRICTIONS MAY APPLY",
+      "Central": "NO - RESTRICTIONS MAY APPLY",
+      "North Central": "NO - RESTRICTIONS MAY APPLY",
+      "Northern Country": "NO - RESTRICTIONS MAY APPLY",
+      "South West": "NO - RESTRICTIONS MAY APPLY",
+      "Wimmera": "NO - RESTRICTIONS MAY APPLY",
+      "Mallee": "NO - RESTRICTIONS MAY APPLY"
+     },
+     "date": "2026-12-21T13:00:00.000Z",
+     "heat": {
+      "Mallee": "Not Declared",
+      "Wimmera": "Not Declared",
+      "Northern Country": "Not Declared",
+      "North East": "Not Declared",
+      "East Gippsland": "Not Declared",
+      "West and South Gippsland": "Not Declared",
+      "Central": "Not Declared",
+      "North Central": "Not Declared",
+      "South West": "Not Declared"
+     },
+     "asthma": {
+      "Mallee": "None",
+      "Wimmera": "None",
+      "Northern Country": "None",
+      "North East": "None",
+      "East Gippsland": "None",
+      "West and South Gippsland": "None",
+      "Central": "None",
+      "North Central": "None",
+      "South West": "None"
+     }
+    },
+    {
+     "fdr": {
+      "East Gippsland": "HIGH",
+      "West and South Gippsland": "MODERATE",
+      "North East": "HIGH",
+      "Central": "MODERATE",
+      "North Central": "MODERATE",
+      "Northern Country": "HIGH",
+      "South West": "MODERATE",
+      "Wimmera": "HIGH",
+      "Mallee": "HIGH"
+     },
+     "tfb": {
+      "East Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "West and South Gippsland": "NO - RESTRICTIONS MAY APPLY",
+      "North East": "NO - RESTRICTIONS MAY APPLY",
+      "Central": "NO - RESTRICTIONS MAY APPLY",
+      "North Central": "NO - RESTRICTIONS MAY APPLY",
+      "Northern Country": "NO - RESTRICTIONS MAY APPLY",
+      "South West": "NO - RESTRICTIONS MAY APPLY",
+      "Wimmera": "NO - RESTRICTIONS MAY APPLY",
+      "Mallee": "NO - RESTRICTIONS MAY APPLY"
+     },
+     "date": "2026-12-22T13:00:00.000Z",
+     "heat": {
+      "Mallee": "Not Declared",
+      "Wimmera": "Not Declared",
+      "Northern Country": "Not Declared",
+      "North East": "Not Declared",
+      "East Gippsland": "Not Declared",
+      "West and South Gippsland": "Not Declared",
+      "Central": "Not Declared",
+      "North Central": "Not Declared",
+      "South West": "Not Declared"
+     }
+    }
+   ],
+   "heat": {
+    "Mallee": "Not Declared",
+    "Wimmera": "Declared",
+    "Northern Country": "Declared",
+    "North East": "Declared",
+    "East Gippsland": "Declared",
+    "West and South Gippsland": "Declared",
+    "Central": "Declared",
+    "North Central": "Declared",
+    "South West": "Declared"
+   },
+   "asthma": {
+    "Mallee": "Minor",
+    "Wimmera": "Minor",
+    "Northern Country": "Minor",
+    "North East": "Minor",
+    "East Gippsland": "Minor",
+    "West and South Gippsland": "Minor",
+    "Central": "Minor",
+    "North Central": "Minor",
+    "South West": "Minor"
+   }
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "feedType": "warning",
+    "cap": {
+     "category": "Fire",
+     "event": "Grass Fire",
+     "eventCode": "grassFire",
+     "urgency": "Expected",
+     "severity": "Minor",
+     "certainty": "Unknown",
+     "senderName": "Country Fire Authority",
+     "responseType": "Monitor"
+    },
+    "sourceOrg": "EMV",
+    "sourceId": "44051",
+    "sourceFeed": "cop-cap",
+    "sourceTitle": "Advice",
+    "id": "44051",
+    "category1": "Advice",
+    "category2": "Fire",
+    "status": "Minor",
+    "name": "Advice",
+    "action": "Stay Informed",
+    "statewide": "N",
+    "location": "Glendinning Campsite, Bald Hill and surrounding areas",
+    "created": "2026-12-19T18:56:16+11:00",
+    "updated": "2026-12-19T18:56:16+11:00",
+    "webHeadline": null,
+    "sizeFmt": null
+   },
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       142.00763828031927,
+       -37.314801032444564
+      ]
+     },
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         141.9925320791567,
+         -37.29208869699423
+        ],
+        [
+         141.98866969817564,
+         -37.29789254660473
+        ],
+        [
+         141.9884980367903,
+         -37.312502608560656
+        ],
+        [
+         141.9779408621052,
+         -37.31386788986621
+        ],
+        [
+         141.9856656240673,
+         -37.32267335853788
+        ],
+        [
+         141.98841220609768,
+         -37.336254965248074
+        ],
+        [
+         141.9889271902267,
+         -37.34348838668553
+        ],
+        [
+         142.03132755033457,
+         -37.3432836767906
+        ],
+        [
+         142.0373356985333,
+         -37.32656381839697
+        ],
+        [
+         142.03312999479954,
+         -37.31352657186473
+        ],
+        [
+         142.02386028044143,
+         -37.31086423826328
+        ],
+        [
+         142.01493388883603,
+         -37.300964991582916
+        ],
+        [
+         142.00420505278353,
+         -37.290176742605276
+        ],
+        [
+         142.0019734548822,
+         -37.2861136782036
+        ],
+        [
+         141.9974244283958,
+         -37.28727457613475
+        ],
+        [
+         141.9925320791567,
+         -37.29208869699423
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "feedType": "warning",
+    "cap": {
+     "category": "Fire",
+     "event": "Grass Fire",
+     "eventCode": "grassFire",
+     "urgency": "Unknown",
+     "severity": "Unknown",
+     "certainty": "Observed",
+     "senderName": "Country Fire Authority",
+     "responseType": "None"
+    },
+    "sourceOrg": "EMV",
+    "sourceId": "44038",
+    "sourceFeed": "cop-cap",
+    "sourceTitle": "Community Information",
+    "id": "44038",
+    "category1": "Community Update",
+    "category2": "Fire",
+    "status": "Unknown",
+    "name": "Community Information",
+    "action": "Stay Informed",
+    "statewide": "N",
+    "location": "Dooboobetic, Jeffcott, Jeffcott North, Wooroonook, Charlton, Coonooer West, Donald, Gil Gil",
+    "created": "2026-12-19T14:13:12+11:00",
+    "updated": "2026-12-19T14:13:12+11:00",
+    "webHeadline": null,
+    "sizeFmt": null
+   },
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       143.16541850050805,
+       -36.328155315020524
+      ]
+     },
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         143.07478129347894,
+         -36.2651118645445
+        ],
+        [
+         143.2340830512852,
+         -36.24407092177747
+        ],
+        [
+         143.25605570753714,
+         -36.40947671086223
+        ],
+        [
+         143.080961103045,
+         -36.412239708263584
+        ],
+        [
+         143.07478129347894,
+         -36.2651118645445
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "feedType": "warning",
+    "cap": {
+     "category": "Env",
+     "event": "Dangerous Animal",
+     "eventCode": "animalDanger",
+     "urgency": "Expected",
+     "severity": "Minor",
+     "certainty": "Unknown",
+     "senderName": "Other Agencies",
+     "responseType": "Monitor"
+    },
+    "sourceOrg": "EMV",
+    "sourceId": "44027",
+    "sourceFeed": "cop-cap",
+    "sourceTitle": "Advice",
+    "id": "44027",
+    "category1": "Advice",
+    "category2": "Env",
+    "status": "Minor",
+    "name": "Advice",
+    "action": "Avoid the Area",
+    "statewide": "N",
+    "location": "Dutton Way",
+    "created": "2026-12-17T13:33:54+11:00",
+    "updated": "2026-12-17T13:33:54+11:00",
+    "webHeadline": null,
+    "sizeFmt": null
+   },
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       141.61633643384874,
+       -38.30314329058339
+      ]
+     },
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         141.60550835605142,
+         -38.30927267727732
+        ],
+        [
+         141.60686018940018,
+         -38.31019451477195
+        ],
+        [
+         141.61167207238003,
+         -38.30619769624779
+        ],
+        [
+         141.6187960195205,
+         -38.302257488951916
+        ],
+        [
+         141.62470760818658,
+         -38.299276933566354
+        ],
+        [
+         141.62716451164607,
+         -38.296793043871496
+        ],
+        [
+         141.62627401825353,
+         -38.296092066394834
+        ],
+        [
+         141.62176790710896,
+         -38.299687398675744
+        ],
+        [
+         141.6125947522745,
+         -38.303817179931734
+        ],
+        [
+         141.61126974102112,
+         -38.304591750844494
+        ],
+        [
+         141.60550835605142,
+         -38.30927267727732
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Minor",
+    "feedType": "earthquake",
+    "sourceOrg": "AU/GA",
+    "sourceId": "708039",
+    "sourceFeed": "ga-earthquake",
+    "sourceTitle": "Magnitude 1.7 MLa075 earthquake - Near Leongatha, VIC - 19/12/2026 08:19:44 (UTC)",
+    "id": "708039",
+    "category1": "Earthquake",
+    "category2": "Earthquake",
+    "name": "Magnitude 1.7 MLa075 - Near Leongatha, VIC",
+    "sizeFmt": "Magnitude 1.7 MLa075",
+    "created": "2026-12-19T08:19:44-00:00",
+    "updated": "2026-12-19T08:19:44-00:00",
+    "url": "https://earthquakes.ga.gov.au/event/ga2026zauiva",
+    "cssClass": "earthquake",
+    "magnitude": "1.7",
+    "location": "Near Leongatha, VIC"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.855,
+     -38.41
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Patrolled",
+    "feedType": "incident",
+    "sourceOrg": "VIC/DEECA",
+    "sourceId": 3024020,
+    "sourceFeed": "deeca-burns",
+    "sourceTitle": "Eden Park - Grants Rd",
+    "id": 3024020,
+    "category1": "Planned Burn",
+    "category2": "Planned Burn",
+    "created": "2026-12-16T12:23:55.000Z",
+    "updated": "2026-12-16T12:23:55.000Z",
+    "resources": 0,
+    "size": "0.66",
+    "sizeFmt": "0.66 Ha.",
+    "url": "https://www.ffm.vic.gov.au/bushfire-fuel-and-risk-management/planned-burning-in-victoria",
+    "location": "5Km Sw Of Whittlesea"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     145.0595477,
+     -37.5229227
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Under Control",
+    "feedType": "incident",
+    "sourceOrg": "VIC/DEECA",
+    "sourceId": 102713006,
+    "sourceFeed": "deeca-incident",
+    "sourceTitle": "Litchfield - Borung Highway",
+    "id": 102713006,
+    "category1": "Fire",
+    "category2": "Bushfire",
+    "created": "2026-12-18T04:10:00Z",
+    "updated": "2026-12-18T06:42:36.8439875Z",
+    "resources": 0,
+    "size": 31,
+    "sizeFmt": "31 Ha.",
+    "location": "3.5Km W Of Litchfield"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     142.8059,
+     -36.291
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Safe",
+    "estaId": 127095627,
+    "feedType": "incident",
+    "source": "000",
+    "sourceOrg": "VIC/ESTA",
+    "sourceId": 127095627,
+    "sourceFeed": "esta-cad-event",
+    "sourceTitle": "Winter Valley",
+    "eventId": "F261216945",
+    "id": "ESTA:261216945",
+    "suppress": false,
+    "category1": "Hazardous Material",
+    "category2": "Hazardous Material",
+    "created": "2026-12-19T22:55:21.000Z",
+    "updated": "2026-12-19T22:59:34.212Z",
+    "resources": 2,
+    "location": "Presentation Bvd, Winter Valley"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     143.79064573164243,
+     -37.57327310740552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Safe",
+    "estaId": 127095649,
+    "feedType": "incident",
+    "source": "000",
+    "sourceOrg": "VIC/CFA",
+    "sourceId": 307888,
+    "sourceFeed": "cfa-incident",
+    "sourceTitle": "Axedale-Goornong Rd",
+    "eventId": 261216949,
+    "id": "ESTA:261216949",
+    "suppress": false,
+    "category1": "Other",
+    "category2": "Other",
+    "created": "2026-12-19T22:58:00.000Z",
+    "updated": "2026-12-19T23:03:00.000Z",
+    "resources": 0,
+    "location": "Axedale-Goornong Rd, Fosterville",
+    "cfaId": 307888,
+    "size": "Small",
+    "sizeFmt": "Small"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.51450465841842,
+     -36.7057191528006
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "status": "Responding",
+    "estaId": 127095659,
+    "feedType": "incident",
+    "source": "FIP",
+    "sourceOrg": "VIC/CFA",
+    "sourceId": 307889,
+    "sourceFeed": "cfa-incident",
+    "sourceTitle": "Donnybrook Rd",
+    "eventId": 261216950,
+    "id": "ESTA:261216950",
+    "suppress": false,
+    "category1": "Fire",
+    "category2": "Building Fire",
+    "created": "2026-12-19T22:59:00.000Z",
+    "updated": "2026-12-19T22:59:00.000Z",
+    "resources": 4,
+    "location": "Donnybrook Rd, Mickleham",
+    "cfaId": 307889,
+    "size": "Small",
+    "sizeFmt": "Small"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     144.9226697217004,
+     -37.53748771229632
+    ]
+   }
+  }
+ ]
+}
