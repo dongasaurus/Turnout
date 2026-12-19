@@ -165,6 +165,10 @@ pytest
 - A "volunteer is responding" mode, tied to a person entity leaving home towards the station.
 - Notification text in other languages.
 
+## Licence
+
+MIT, see [LICENSE](LICENSE).
+
 ## Credits
 
 - Incident data: [VicEmergency](https://emergency.vic.gov.au), Emergency Management Victoria.
