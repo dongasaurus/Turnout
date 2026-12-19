@@ -63,6 +63,7 @@ STATUS_ACTIVE = "active"
 STATUS_CONTROLLED = "controlled"
 STATUS_FINISHED = "finished"
 STATUS_RANK = {STATUS_FINISHED: 0, STATUS_CONTROLLED: 1, STATUS_ACTIVE: 2}
+UNKNOWN_AUTHOR_CATEGORIES = {CATEGORY_FIRE, CATEGORY_FLOOD, CATEGORY_STORM, CATEGORY_HAZMAT}
 
 Ring = list[tuple[float, float]]  # (lon, lat) pairs
 
@@ -255,12 +256,16 @@ def status_bucket(status: str) -> str:
 
 
 def warning_level_for(*texts: str) -> int:
-    """Map warning text to an Australian Warning System level."""
+    """Map warning text to an Australian Warning System level (0 = information only)."""
     text = " ".join(t for t in texts if t).lower()
     if "emergency warning" in text or text.startswith("emergency"):
         return WARNING_EMERGENCY
     if "watch and act" in text or "watch & act" in text:
         return WARNING_WATCH_AND_ACT
+    if "advice" in text:
+        return WARNING_ADVICE
+    if any(k in text for k in ("community", "information", "update", "all clear", "notice")):
+        return WARNING_NONE
     return WARNING_ADVICE
 
 
@@ -462,19 +467,19 @@ def parse_feature(feature: Any) -> Incident | None:
     status = _s(props.get("status"))
 
     if kind == KIND_WARNING:
-        level = warning_level_for(cat1, _s(props.get("sourceTitle")), _s(props.get("webHeadline")))
+        level = warning_level_for(cat1, _s(props.get("sourceTitle")), _s(props.get("name")))
         type_label = cap_event or cat2 or "Warning"
-        title = f"{WARNING_LEVEL_NAMES[level]}: {type_label}"
+        label = WARNING_LEVEL_NAMES[level] if level else (cat1 or "Community Information")
+        title = f"{label}: {type_label}"
         if location:
             title = f"{title} - {location}"
         category = category_for(cap_event, cat2, _s(cap.get("category")))
     else:
         level = WARNING_NONE
         type_label = cat2 if cat2 and cat2.lower() != cat1.lower() else cat1 or "Incident"
-        raw_title = _s(props.get("sourceTitle"))
-        if not raw_title or raw_title.lower() in ("undefined", "null", status.lower()):
-            raw_title = f"{type_label} - {location}" if location else type_label
-        title = raw_title
+        # sourceTitle is unreliable (a road name for CFA, "Undefined" for VICSES),
+        # so build the title from what and where.
+        title = f"{type_label} - {location}" if location else type_label
         category = category_for(cat1, cat2)
 
     return Incident(
@@ -565,9 +570,11 @@ class AlertFilter:
         if item.kind == KIND_WARNING:
             if not self.include_warnings or item.warning_level < self.min_warning_level:
                 return False
-            # Warnings are about the community, not one agency. Keep those from
-            # a chosen agency, plus those whose author is unknown.
-            if item.agency not in set(self.agencies) | {AGENCY_EMV, AGENCY_OTHER}:
+            # Keep warnings from a chosen agency. Warnings whose author is
+            # unknown are kept only for fire, flood, storm and hazmat.
+            if item.agency not in set(self.agencies) and not (
+                item.agency in (AGENCY_EMV, AGENCY_OTHER) and item.category in UNKNOWN_AUTHOR_CATEGORIES
+            ):
                 return False
         else:
             if item.agency not in set(self.agencies):

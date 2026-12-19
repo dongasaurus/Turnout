@@ -187,3 +187,58 @@ def test_bad_feed() -> None:
 def test_melbourne_today() -> None:
     # 20:00 UTC on 1 Jan is 07:00 on 2 Jan in Melbourne (daylight time).
     assert melbourne_today(datetime(2026, 1, 1, 20, 0, tzinfo=UTC)) == date(2026, 1, 2)
+
+
+# ---------------------------------------------------------------------------
+# A trimmed snapshot of the real feed (19 Dec 2026), to catch format surprises.
+# ---------------------------------------------------------------------------
+
+
+def _live() -> dict:
+    import json
+    from pathlib import Path
+
+    return json.loads((Path(__file__).parent / "fixtures" / "live_sample.json").read_text())
+
+
+def test_live_sample_parses() -> None:
+    snap = parse_feed(_live())
+    by_id = {i.id: i for i in snap.incidents}
+    # Earthquakes are not incidents.
+    assert all(i.feed_type != "earthquake" for i in snap.incidents)
+    cfa = by_id["ESTA:261216950"]
+    assert cfa.agency == "cfa"
+    assert cfa.title == "Building Fire - Donnybrook Rd, Mickleham"
+    assert cfa.status_bucket == STATUS_ACTIVE
+    assert cfa.resources == 4
+    assert cfa.url == "https://emergency.vic.gov.au/respond/#!/incident/ESTA:261216950/moreinfo"
+    assert cfa.created is not None
+    esta = next(i for i in snap.incidents if i.agency == "esta")
+    assert esta.category == "hazmat"
+    assert esta.status_bucket == STATUS_FINISHED
+    # Seven-digit fractional seconds parse.
+    deeca = next(i for i in snap.incidents if i.agency == "ffmv" and i.kind != KIND_BURN)
+    assert deeca.updated is not None
+
+
+def test_live_sample_warnings() -> None:
+    warnings = [i for i in parse_feed(_live()).incidents if i.kind == KIND_WARNING]
+    levels = {i.id: i.warning_level for i in warnings}
+    advice = next(i for i in warnings if i.category1 == "Advice" and i.agency == "cfa")
+    assert advice.warning_level == 1
+    assert advice.title.startswith("Advice: Grass Fire - ")
+    community = next(i for i in warnings if i.category1 == "Community Update")
+    assert levels[community.id] == 0
+    assert community.title.startswith("Community Update: Grass Fire")
+    # Information-only notices never pass the filter.
+    everywhere = AlertFilter(latitude=-37.0, longitude=144.0, radius_km=2000, agencies=["cfa", "ses"])
+    ids = {i.id for i in everywhere.apply(parse_feed(_live()).incidents)}
+    assert community.id not in ids
+    assert advice.id in ids
+
+
+def test_live_forecasts() -> None:
+    snap = parse_feed(_live())
+    rating, ban = forecast_for_day(snap.forecasts, "mallee", date(2026, 12, 20))
+    assert rating == "HIGH"
+    assert ban is False
