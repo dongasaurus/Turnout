@@ -99,6 +99,7 @@ class Incident:
     text: str = ""
     distance_km: float | None = None
     bearing: str | None = None
+    demo: bool = False
 
     @property
     def status_rank(self) -> int:
@@ -112,7 +113,7 @@ class Incident:
 
     def as_dict(self) -> dict[str, Any]:
         """Return a compact dict for entity attributes and events."""
-        return {
+        data = {
             "id": self.id,
             "kind": self.kind,
             "agency": self.agency,
@@ -133,6 +134,9 @@ class Incident:
             "updated": self.updated.isoformat() if self.updated else None,
             "url": self.url,
         }
+        if self.demo:
+            data["demo"] = True
+        return data
 
 
 @dataclass(slots=True)

@@ -404,3 +404,58 @@ async def test_unload(hass: HomeAssistant, victoria, fake_feed) -> None:
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
     assert hass.states.async_all("geo_location") == []
+
+
+async def test_demo_mode(hass: HomeAssistant, victoria, fake_feed) -> None:
+    """Demo incidents fill sensors and the map, but never notify or persist."""
+    calls = async_mock_service(hass, "notify", PHONE)
+    events = async_capture_events(hass, EVENT_ALERT)
+    entry = _entry()
+    await _setup(hass, entry)
+    assert hass.states.get("switch.turnout_home_demo_incidents").state == "off"
+    real_pins = len(hass.states.async_all("geo_location"))
+
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.turnout_home_demo_incidents"}, blocking=True
+    )
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get("switch.turnout_home_demo_incidents").state == "on"
+    incidents = hass.states.get("sensor.turnout_home_incidents")
+    # Real: 1 CFA + 1 VICSES. Demo adds 3 CFA + 2 active/controlled VICSES (complete one hidden).
+    assert incidents.state == "7"
+    assert incidents.attributes["demo_mode"] is True
+    demo = [i for i in incidents.attributes["incidents"] if i.get("demo")]
+    assert len(demo) == 5
+    assert all(i["distance_km"] <= 20 for i in demo)
+    assert hass.states.get("sensor.turnout_home_cfa_incidents").state == "4"
+    assert hass.states.get("sensor.turnout_home_warnings").state == "3"
+    assert len(hass.states.async_all("geo_location")) == real_pins + 7
+    assert calls == []
+    assert events == []
+
+    # Still no alerts on later updates, and nothing demo is stored.
+    await _refresh(hass, entry)
+    assert calls == []
+    assert not any(k.split(":", 1)[1].startswith("demo-") for k in entry.runtime_data._state)
+
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": "switch.turnout_home_demo_incidents"}, blocking=True
+    )
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get("sensor.turnout_home_incidents").state == "2"
+    assert len(hass.states.async_all("geo_location")) == real_pins
+    assert calls == []
+
+
+async def test_demo_mode_works_offline(hass: HomeAssistant, victoria, fake_feed) -> None:
+    """Demo mode keeps working if the feed is down."""
+    entry = _entry(**{CONF_AGENCIES: ["ses"]})
+    await _setup(hass, entry)
+    fake_feed.fail = True
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.turnout_home_demo_incidents"}, blocking=True
+    )
+    await hass.async_block_till_done()
+    # Only VICSES demo incidents, as only VICSES is selected.
+    assert hass.states.get("sensor.turnout_home_incidents").state == "2"
+    assert hass.states.get("sensor.turnout_home_vicses_incidents").state == "2"

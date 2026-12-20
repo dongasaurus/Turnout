@@ -1,26 +1,65 @@
 {
   "entity": {
     "binary_sensor": {
-      "active_incident": { "default": "mdi:fire-truck" },
-      "warning_active": { "default": "mdi:alert-outline", "state": { "on": "mdi:alert" } },
-      "total_fire_ban": { "default": "mdi:fire-off", "state": { "on": "mdi:fire-alert" } }
+      "active_incident": {
+        "default": "mdi:fire-truck"
+      },
+      "warning_active": {
+        "default": "mdi:alert-outline",
+        "state": {
+          "on": "mdi:alert"
+        }
+      },
+      "total_fire_ban": {
+        "default": "mdi:fire-off",
+        "state": {
+          "on": "mdi:fire-alert"
+        }
+      }
     },
     "event": {
-      "alert": { "default": "mdi:bell-ring" }
+      "alert": {
+        "default": "mdi:bell-ring"
+      }
     },
     "sensor": {
-      "incidents": { "default": "mdi:map-marker-alert" },
-      "agency_incidents": { "default": "mdi:fire-truck" },
-      "nearest_incident": { "default": "mdi:map-marker-distance" },
-      "warnings": { "default": "mdi:alert" },
-      "fire_danger_rating": { "default": "mdi:gauge" }
+      "incidents": {
+        "default": "mdi:map-marker-alert"
+      },
+      "agency_incidents": {
+        "default": "mdi:fire-truck"
+      },
+      "nearest_incident": {
+        "default": "mdi:map-marker-distance"
+      },
+      "warnings": {
+        "default": "mdi:alert"
+      },
+      "fire_danger_rating": {
+        "default": "mdi:gauge"
+      }
     },
     "switch": {
-      "notifications": { "default": "mdi:bell", "state": { "off": "mdi:bell-off" } }
+      "notifications": {
+        "default": "mdi:bell",
+        "state": {
+          "off": "mdi:bell-off"
+        }
+      },
+      "demo_mode": {
+        "default": "mdi:test-tube",
+        "state": {
+          "off": "mdi:test-tube-off"
+        }
+      }
     }
   },
   "services": {
-    "send_test_notification": { "service": "mdi:bell-check" },
-    "refresh": { "service": "mdi:refresh" }
+    "send_test_notification": {
+      "service": "mdi:bell-check"
+    },
+    "refresh": {
+      "service": "mdi:refresh"
+    }
   }
 }

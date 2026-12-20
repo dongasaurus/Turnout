@@ -19,12 +19,16 @@
       "custom_location": {
         "title": "Choose a location",
         "description": "Drag the pin to the place alerts should be measured from, such as the brigade station or SES unit.",
-        "data": { "location": "Location" }
+        "data": {
+          "location": "Location"
+        }
       },
       "entity_location": {
         "title": "Follow a zone, person or tracker",
         "description": "Alerts are measured from this entity's current position. Pick a zone for a fixed place, or a person to follow them around.",
-        "data": { "location_entity": "Entity" }
+        "data": {
+          "location_entity": "Entity"
+        }
       },
       "notifications": {
         "title": "Notifications",
@@ -154,9 +158,15 @@
   },
   "entity": {
     "binary_sensor": {
-      "active_incident": { "name": "Active incident" },
-      "warning_active": { "name": "Warning in area" },
-      "total_fire_ban": { "name": "Total Fire Ban today" }
+      "active_incident": {
+        "name": "Active incident"
+      },
+      "warning_active": {
+        "name": "Warning in area"
+      },
+      "total_fire_ban": {
+        "name": "Total Fire Ban today"
+      }
     },
     "event": {
       "alert": {
@@ -174,14 +184,32 @@
       }
     },
     "sensor": {
-      "incidents": { "name": "Incidents", "unit_of_measurement": "incidents" },
-      "agency_incidents": { "name": "{agency} incidents", "unit_of_measurement": "incidents" },
-      "nearest_incident": { "name": "Nearest incident" },
-      "warnings": { "name": "Warnings", "unit_of_measurement": "warnings" },
-      "fire_danger_rating": { "name": "Fire Danger Rating today" }
+      "incidents": {
+        "name": "Incidents",
+        "unit_of_measurement": "incidents"
+      },
+      "agency_incidents": {
+        "name": "{agency} incidents",
+        "unit_of_measurement": "incidents"
+      },
+      "nearest_incident": {
+        "name": "Nearest incident"
+      },
+      "warnings": {
+        "name": "Warnings",
+        "unit_of_measurement": "warnings"
+      },
+      "fire_danger_rating": {
+        "name": "Fire Danger Rating today"
+      }
     },
     "switch": {
-      "notifications": { "name": "Notifications" }
+      "notifications": {
+        "name": "Notifications"
+      },
+      "demo_mode": {
+        "name": "Demo incidents"
+      }
     }
   },
   "services": {
@@ -189,18 +217,26 @@
       "name": "Send test notification",
       "description": "Sends a sample CFA and VICSES notification to your chosen targets, so you can check how they look.",
       "fields": {
-        "config_entry_id": { "name": "Alert area", "description": "Leave empty for every TurnOut area." }
+        "config_entry_id": {
+          "name": "Alert area",
+          "description": "Leave empty for every TurnOut area."
+        }
       }
     },
     "refresh": {
       "name": "Refresh",
       "description": "Check the VicEmergency feed now.",
       "fields": {
-        "config_entry_id": { "name": "Alert area", "description": "Leave empty for every TurnOut area." }
+        "config_entry_id": {
+          "name": "Alert area",
+          "description": "Leave empty for every TurnOut area."
+        }
       }
     }
   },
   "exceptions": {
-    "no_entries": { "message": "No TurnOut alert area is set up." }
+    "no_entries": {
+      "message": "No TurnOut alert area is set up."
+    }
   }
 }
