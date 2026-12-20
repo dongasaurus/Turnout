@@ -163,6 +163,10 @@ python3 scripts/build_icons.py && node scripts/render_icons.mjs
 
 Brand images for Home Assistant are in `custom_components/turnout/brand/`. Newer Home Assistant versions can read these from the integration; for older versions they can be submitted to the [home-assistant/brands](https://github.com/home-assistant/brands) repository.
 
+## Releases
+
+Versions follow [semantic versioning](https://semver.org): fixes bump the last number (0.2.1), new features the middle one (0.3.0), breaking changes the first (1.0.0). When `main` gets a new version in `manifest.json`, the Release workflow runs the tests and publishes a matching `vX.Y.Z` GitHub release automatically, and HACS offers the update.
+
 ## Development
 
 ```bash
