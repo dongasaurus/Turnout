@@ -99,8 +99,20 @@ For an area called *Home*:
 | `binary_sensor.turnout_home_warning_in_area` | On while a warning covers or is near the area. |
 | `binary_sensor.turnout_home_total_fire_ban_today` | On when a Total Fire Ban applies. |
 | `switch.turnout_home_notifications` | Pause notifications (sensors keep working). |
+| `switch.turnout_home_demo_incidents` | Show sample incidents for designing dashboards. |
 | `event.turnout_home_alert` | Fires `new_incident`, `escalated`, `new_warning` and `closed`. |
 | `geo_location.*` | One map pin per incident (source `turnout`). |
+
+## Demo incidents
+
+To design your dashboard before a real callout, turn on **Demo incidents** (Settings > Devices & services > TurnOut > your area, or `switch.turnout_home_demo_incidents`).
+
+- Adds sample CFA and VICSES incidents and warnings spread around your alert area, marked `(demo)` with a `demo: true` attribute.
+- Your agency, incident type and status filters still apply, so you see what you would really see.
+- Demo incidents never send notifications or fire alert events, and work even if the VicEmergency feed is down.
+- Demo mode turns itself off when Home Assistant restarts.
+
+To preview notifications instead, use the **Send test notification** action.
 
 ## Examples
 

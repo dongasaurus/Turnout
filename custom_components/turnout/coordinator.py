@@ -54,6 +54,7 @@ from .const import (
     STORAGE_VERSION,
     WARNING_LEVEL_FROM_OPTION,
 )
+from .demo import build_demo_incidents
 from .feed import (
     KIND_WARNING,
     STATUS_FINISHED,
@@ -166,6 +167,7 @@ class TurnOutCoordinator(DataUpdateCoordinator[TurnOutData]):
         )
         self.place_name: str = self.config.get(CONF_NAME, entry.title or DEFAULT_NAME)
         self.notifications_enabled = True
+        self.demo_mode = False
         self.notifier: Any = None
         self._feed = get_feed_cache(hass)
         self._store: Store[dict[str, Any]] = Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}")
@@ -265,14 +267,18 @@ class TurnOutCoordinator(DataUpdateCoordinator[TurnOutData]):
 
         try:
             snapshot = await self._feed.async_get()
-        except FeedError as err:
-            raise UpdateFailed(f"Could not fetch VicEmergency feed: {err}") from err
-        except ValueError as err:
-            raise UpdateFailed(f"Could not read VicEmergency feed: {err}") from err
+        except (FeedError, ValueError) as err:
+            if not self.demo_mode:
+                raise UpdateFailed(f"Could not fetch VicEmergency feed: {err}") from err
+            # Demo mode still works offline.
+            snapshot = FeedSnapshot(incidents=[], area_products=[], forecasts=[], last_updated=None, feature_count=0)
 
         lat, lon = self.resolve_location()
         # Copy incidents, as distance is set per entry and the feed is shared.
         items = [replace(i) for i in snapshot.incidents]
+        if self.demo_mode:
+            radius = float(self.config.get(CONF_RADIUS_KM, DEFAULT_RADIUS_KM))
+            items.extend(build_demo_incidents(lat, lon, radius))
         matches = self.build_filter(lat, lon).apply(items)
 
         district = self.config.get(CONF_FIRE_DISTRICT)
@@ -288,7 +294,8 @@ class TurnOutCoordinator(DataUpdateCoordinator[TurnOutData]):
             if item.kind != KIND_WARNING:
                 counts[item.agency] = counts.get(item.agency, 0) + 1
 
-        alerts = self._diff(matches, {_key(i): i for i in items})
+        # Demo incidents never alert and are never stored.
+        alerts = self._diff([m for m in matches if not m.demo], {_key(i): i for i in items if not i.demo})
         if alerts:
             self.last_alerts = alerts
             self._dispatch(alerts)

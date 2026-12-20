@@ -18,7 +18,7 @@ async def async_setup_entry(
     hass: HomeAssistant, entry: TurnOutConfigEntry, async_add_entities: AddConfigEntryEntitiesCallback
 ) -> None:
     """Set up the switch."""
-    async_add_entities([NotificationsSwitch(entry.runtime_data)])
+    async_add_entities([NotificationsSwitch(entry.runtime_data), DemoSwitch(entry.runtime_data)])
 
 
 class NotificationsSwitch(TurnOutEntity, SwitchEntity, RestoreEntity):
@@ -50,4 +50,31 @@ class NotificationsSwitch(TurnOutEntity, SwitchEntity, RestoreEntity):
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn notifications off."""
         self.coordinator.notifications_enabled = False
+        self.async_write_ha_state()
+
+
+class DemoSwitch(TurnOutEntity, SwitchEntity):
+    """Show sample incidents, for designing dashboards. Off after a restart."""
+
+    _attr_entity_category = EntityCategory.CONFIG
+
+    def __init__(self, coordinator: TurnOutCoordinator) -> None:
+        """Set up the switch."""
+        super().__init__(coordinator, "demo_mode")
+
+    @property
+    def is_on(self) -> bool:
+        """Return True while demo incidents are shown."""
+        return self.coordinator.demo_mode
+
+    async def async_turn_on(self, **kwargs: Any) -> None:
+        """Show demo incidents."""
+        self.coordinator.demo_mode = True
+        await self.coordinator.async_refresh()
+        self.async_write_ha_state()
+
+    async def async_turn_off(self, **kwargs: Any) -> None:
+        """Hide demo incidents."""
+        self.coordinator.demo_mode = False
+        await self.coordinator.async_refresh()
         self.async_write_ha_state()

@@ -75,6 +75,7 @@ class IncidentCountSensor(TurnOutEntity, SensorEntity):
             "latitude_from": round(data.latitude, 5),
             "longitude_from": round(data.longitude, 5),
             "feed_updated": data.feed_updated.isoformat() if data.feed_updated else None,
+            "demo_mode": self.coordinator.demo_mode,
         }
 
 
