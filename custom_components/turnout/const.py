@@ -18,6 +18,7 @@ FEED_URLS: Final = (
 VICEMERGENCY_LINK: Final = "https://emergency.vic.gov.au/respond/#!/{path}/moreinfo"
 
 STATIC_URL: Final = "/turnout_static"
+THEME_JS_URL: Final = f"{STATIC_URL}/theme/subtle-cyberpunk.js"
 
 # ---------------------------------------------------------------------------
 # Config keys

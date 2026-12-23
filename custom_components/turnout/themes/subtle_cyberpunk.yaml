@@ -1,0 +1,134 @@
+# Subtle Cyberpunk - a Home Assistant theme shipped with TurnOut.
+#
+# This file is the one place for the theme's colours, font, sizes and corner cuts.
+# TurnOut's helper script (static/theme/subtle-cyberpunk.js) reads the --sc-* values
+# below to draw the cut corners, so it does nothing while another theme is active.
+#
+# Add it to configuration.yaml (see the TurnOut README), restart, then pick
+# "Subtle Cyberpunk" for a dashboard view or in your profile.
+
+Subtle Cyberpunk:
+  # Type: Chakra Petch is served by TurnOut itself, never from Google or a CDN.
+  sc-font: &font "'Chakra Petch', 'Segoe UI', sans-serif"
+  sc-label-size: 14px
+  sc-small-size: 13px
+  sc-value-size: 16px
+  sc-key-size: 30px
+  sc-weight-label: &label_weight "500"
+  sc-weight-value: &value_weight "700"
+
+  # Corner cuts: top right and bottom left are shaved off at 45 degrees.
+  sc-cut-lg: 14px
+  sc-cut-sm: 11px
+  sc-cut-btn: 8px
+  sc-idle-opacity: "0.45"
+
+  # Home Assistant typography
+  ha-font-family-body: *font
+  ha-font-family-heading: *font
+  primary-font-family: *font
+  paper-font-common-base_-_font-family: *font
+  paper-font-body1_-_font-family: *font
+  mdc-typography-font-family: *font
+  ha-font-weight-normal: *label_weight
+  ha-font-weight-medium: *label_weight
+  ha-font-weight-bold: *value_weight
+  ha-font-weight-heading: *value_weight
+  ha-card-header-font-size: 20px
+
+  # Shape and spacing: no rounded corners, no shadows, 8px gaps
+  ha-card-border-radius: "0"
+  ha-card-border-width: 1px
+  ha-card-box-shadow: none
+  ha-border-radius-sm: "0"
+  ha-border-radius-md: "0"
+  ha-border-radius-lg: "0"
+  ha-border-radius-xl: "0"
+  ha-border-radius-pill: "0"
+  masonry-view-card-margin: 4px
+
+  modes:
+    dark:
+      sc-bg: &bg_d "#111111"
+      sc-tile: &tile_d "#1c1c1c"
+      sc-edge: &edge_d "#333333"
+      sc-text: &text_d "#e1e1e1"
+      sc-muted: &muted_d "#9b9b9b"
+      sc-cyan: &cyan_d "#00d9ff"
+      sc-pink: "#ff4fd8"
+      sc-orange: &orange_d "#ffa600"
+      sc-blue: "#2196f3"
+      sc-green: "#28d411"
+      sc-red: &red_d "#ff2a4d"
+      sc-accent: *cyan_d
+
+      primary-background-color: *bg_d
+      lovelace-background: *bg_d
+      secondary-background-color: *tile_d
+      card-background-color: *tile_d
+      ha-card-background: *tile_d
+      ha-card-border-color: *edge_d
+      divider-color: *edge_d
+      primary-text-color: *text_d
+      secondary-text-color: *muted_d
+      disabled-text-color: *muted_d
+      primary-color: *cyan_d
+      accent-color: *orange_d
+      error-color: *red_d
+      warning-color: *orange_d
+      state-icon-color: *cyan_d
+      app-header-background-color: *bg_d
+      app-header-text-color: *text_d
+      app-header-border-bottom: 1px solid #333333
+      sidebar-background-color: *bg_d
+      sidebar-text-color: *text_d
+      sidebar-icon-color: *muted_d
+      sidebar-selected-text-color: *text_d
+      sidebar-selected-icon-color: *cyan_d
+      switch-checked-button-color: *cyan_d
+      switch-checked-track-color: *edge_d
+      switch-unchecked-button-color: *muted_d
+      switch-unchecked-track-color: *edge_d
+
+    light:
+      sc-bg: &bg_l "#fafafa"
+      sc-tile: &tile_l "#ffffff"
+      sc-edge: &edge_l "#e0e0e0"
+      sc-text: &text_l "#212121"
+      sc-muted: &muted_l "#727272"
+      # Accents darkened to at least 3:1 against the light background
+      sc-cyan: &cyan_l "#0098b3"
+      sc-pink: "#e62cc0"
+      sc-orange: &orange_l "#c27e00"
+      sc-blue: "#1a8de6"
+      sc-green: "#1fa20d"
+      sc-red: &red_l "#f01f43"
+      sc-accent: *cyan_l
+
+      primary-background-color: *bg_l
+      lovelace-background: *bg_l
+      secondary-background-color: *tile_l
+      card-background-color: *tile_l
+      ha-card-background: *tile_l
+      ha-card-border-color: *edge_l
+      divider-color: *edge_l
+      primary-text-color: *text_l
+      secondary-text-color: *muted_l
+      disabled-text-color: *muted_l
+      primary-color: *cyan_l
+      accent-color: *orange_l
+      error-color: *red_l
+      warning-color: *orange_l
+      state-icon-color: *cyan_l
+      app-header-background-color: *bg_l
+      app-header-text-color: *text_l
+      app-header-border-bottom: 1px solid #e0e0e0
+      sidebar-background-color: *bg_l
+      sidebar-text-color: *text_l
+      sidebar-icon-color: *muted_l
+      sidebar-selected-text-color: *text_l
+      sidebar-selected-icon-color: *cyan_l
+      switch-checked-button-color: *cyan_l
+      switch-checked-track-color: *edge_l
+      switch-unchecked-button-color: *muted_l
+      switch-unchecked-track-color: *edge_l

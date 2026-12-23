@@ -2,6 +2,7 @@
   "domain": "turnout",
   "name": "TurnOut",
   "after_dependencies": [
+    "frontend",
     "http",
     "mobile_app"
   ],

@@ -11,8 +11,9 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
+from homeassistant.loader import async_get_integration
 
-from .const import DOMAIN, SERVICE_REFRESH, SERVICE_TEST_NOTIFICATION, STATIC_URL
+from .const import DOMAIN, SERVICE_REFRESH, SERVICE_TEST_NOTIFICATION, STATIC_URL, THEME_JS_URL
 from .coordinator import TurnOutConfigEntry, TurnOutCoordinator
 from .notifier import Notifier
 
@@ -59,7 +60,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 
 async def _async_register_static(hass: HomeAssistant) -> None:
-    """Serve the coloured notification badges to the Companion app."""
+    """Serve the notification badges and the Subtle Cyberpunk theme helper."""
     http = getattr(hass, "http", None)
     if http is None or hass.data[DOMAIN].get("static_registered"):
         return
@@ -72,6 +73,13 @@ async def _async_register_static(hass: HomeAssistant) -> None:
         hass.data[DOMAIN]["static_registered"] = True
     except Exception:  # noqa: BLE001 - badges are nice to have, not essential
         _LOGGER.warning("TurnOut could not register its notification images")
+        return
+    if "frontend" in hass.config.components:
+        # Does nothing unless the Subtle Cyberpunk theme is in use.
+        from homeassistant.components.frontend import add_extra_js_url  # noqa: PLC0415
+
+        version = (await async_get_integration(hass, DOMAIN)).version
+        add_extra_js_url(hass, f"{THEME_JS_URL}?v={version}")
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: TurnOutConfigEntry) -> bool:
