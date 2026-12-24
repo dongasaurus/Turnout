@@ -35,6 +35,13 @@ Subtle Cyberpunk:
   ha-font-weight-bold: *value_weight
   ha-font-weight-heading: *value_weight
   ha-card-header-font-size: 20px
+  ha-heading-card-title-font-weight: *value_weight
+  ha-tile-info-primary-font-size: var(--sc-label-size)
+  ha-tile-info-primary-font-weight: *label_weight
+  ha-tile-info-primary-letter-spacing: "0"
+  ha-tile-info-secondary-font-size: var(--sc-value-size)
+  ha-tile-info-secondary-font-weight: *value_weight
+  ha-tile-info-secondary-letter-spacing: "0"
 
   # Shape and spacing: no rounded corners, no shadows, 8px gaps
   ha-card-border-radius: "0"
@@ -55,10 +62,10 @@ Subtle Cyberpunk:
       sc-text: &text_d "#e1e1e1"
       sc-muted: &muted_d "#9b9b9b"
       sc-cyan: &cyan_d "#00d9ff"
-      sc-pink: "#ff4fd8"
+      sc-pink: &pink_d "#ff4fd8"
       sc-orange: &orange_d "#ffa600"
-      sc-blue: "#2196f3"
-      sc-green: "#28d411"
+      sc-blue: &blue_d "#2196f3"
+      sc-green: &green_d "#28d411"
       sc-red: &red_d "#ff2a4d"
       sc-accent: *cyan_d
 
@@ -89,6 +96,14 @@ Subtle Cyberpunk:
       switch-checked-track-color: *edge_d
       switch-unchecked-button-color: *muted_d
       switch-unchecked-track-color: *edge_d
+      state-switch-active-color: *cyan_d
+      # Home Assistant's own colour names, so state colours match the palette
+      cyan-color: *cyan_d
+      orange-color: *orange_d
+      red-color: *red_d
+      green-color: *green_d
+      blue-color: *blue_d
+      pink-color: *pink_d
 
     light:
       sc-bg: &bg_l "#fafafa"
@@ -98,10 +113,10 @@ Subtle Cyberpunk:
       sc-muted: &muted_l "#727272"
       # Accents darkened to at least 3:1 against the light background
       sc-cyan: &cyan_l "#0098b3"
-      sc-pink: "#e62cc0"
+      sc-pink: &pink_l "#e62cc0"
       sc-orange: &orange_l "#c27e00"
-      sc-blue: "#1a8de6"
-      sc-green: "#1fa20d"
+      sc-blue: &blue_l "#1a8de6"
+      sc-green: &green_l "#1fa20d"
       sc-red: &red_l "#f01f43"
       sc-accent: *cyan_l
 
@@ -132,3 +147,11 @@ Subtle Cyberpunk:
       switch-checked-track-color: *edge_l
       switch-unchecked-button-color: *muted_l
       switch-unchecked-track-color: *edge_l
+      state-switch-active-color: *cyan_l
+      # Home Assistant's own colour names, so state colours match the palette
+      cyan-color: *cyan_l
+      orange-color: *orange_l
+      red-color: *red_l
+      green-color: *green_l
+      blue-color: *blue_l
+      pink-color: *pink_l

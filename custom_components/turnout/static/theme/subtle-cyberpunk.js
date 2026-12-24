@@ -21,16 +21,18 @@ const CUT = `
 `;
 
 // The 1px edge along the two angled cuts, as in the tested CSS.
-const CUT_EDGE = `
+// --sc-line lets a button use the accent instead of the neutral edge.
+// Cards draw it inside their 1px border; buttons have no outer border, so no inset.
+const cutEdge = (inset = "2px") => `
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  --d: calc(100% - (var(--sc-cut) - 2px) * 0.7071 - 1px);
+  --d: calc(100% - (var(--sc-cut) - ${inset}) * 0.7071 - 1px);
   background:
-    linear-gradient(45deg, transparent var(--d), var(--sc-edge) var(--d)),
-    linear-gradient(225deg, transparent var(--d), var(--sc-edge) var(--d));
+    linear-gradient(45deg, transparent var(--d), var(--sc-line, var(--sc-edge)) var(--d)),
+    linear-gradient(225deg, transparent var(--d), var(--sc-line, var(--sc-edge)) var(--d));
 `;
 
 const STYLES = {
@@ -43,7 +45,7 @@ const STYLES = {
       transition: none;
     }
     :host([${ON}][sc-small]) { --sc-cut: var(--sc-cut-sm); }
-    :host([${ON}])::after { ${CUT_EDGE} }
+    :host([${ON}])::after { ${cutEdge()} }
     :host([${ON}]) .card-header,
     :host([${ON}]) ::slotted(.card-header) {
       font-weight: var(--sc-weight-value);
@@ -100,6 +102,100 @@ const STYLES = {
       outline-offset: 1px;
     }
   `,
+  // Big number tiles: small label, key number, muted unit.
+  "hui-entity-card": `
+    :host([${ON}]) .name {
+      font-size: var(--sc-label-size);
+      font-weight: var(--sc-weight-label);
+    }
+    :host([${ON}]) .value {
+      font-size: var(--sc-key-size);
+      font-weight: var(--sc-weight-value);
+    }
+    :host([${ON}]) .measurement {
+      font-size: var(--sc-label-size);
+      font-weight: var(--sc-weight-label);
+    }
+    :host([${ON}]) ha-card:focus-visible {
+      outline: 2px solid var(--sc-accent);
+      outline-offset: -3px;
+    }
+    :host([${ON}][sc-idle]) ha-card { opacity: var(--sc-idle-opacity); }
+  `,
+  "hui-tile-card": `
+    :host([${ON}][sc-idle]) ha-card { opacity: var(--sc-idle-opacity); }
+  `,
+  "ha-tile-container": `
+    :host([${ON}]) .background { transition: none; }
+    :host([${ON}]) .background:focus-visible {
+      outline: 2px solid var(--sc-accent);
+      outline-offset: -3px;
+    }
+  `,
+  "hui-glance-card": `
+    :host([${ON}]) .entity .name {
+      font-size: var(--sc-small-size);
+      font-weight: var(--sc-weight-label);
+    }
+    :host([${ON}]) .entity div:not(.name) {
+      font-size: var(--sc-value-size);
+      font-weight: var(--sc-weight-value);
+    }
+    :host([${ON}]) .entity:focus-visible {
+      background: transparent;
+      outline: 2px solid var(--sc-accent);
+      outline-offset: -2px;
+    }
+  `,
+  "hui-button-card": `
+    :host([${ON}]) ha-card {
+      font-size: var(--sc-label-size);
+      font-weight: var(--sc-weight-label);
+    }
+    :host([${ON}]) .state {
+      font-size: var(--sc-value-size);
+      font-weight: var(--sc-weight-value);
+      color: var(--primary-text-color);
+    }
+    :host([${ON}]) ha-state-icon { transition: none; }
+    :host([${ON}]) ha-card:focus-visible {
+      box-shadow: none;
+      outline: 2px solid var(--sc-accent);
+      outline-offset: -3px;
+    }
+    :host([${ON}][sc-idle]) ha-card { opacity: var(--sc-idle-opacity); }
+  `,
+  // Buttons: 8px cut, never filled. A primary button gets an accent edge, text stays neutral.
+  "ha-button": `
+    :host([${ON}]) {
+      --sc-cut: var(--sc-cut-btn);
+      --sc-line: var(--sc-edge);
+      position: relative;
+      ${CUT}
+    }
+    :host([${ON}]:not([variant]):not([appearance])),
+    :host([${ON}][variant="brand"]:not([appearance])),
+    :host([${ON}][appearance="accent"]:not([variant])),
+    :host([${ON}][variant="brand"][appearance="accent"]) { --sc-line: var(--sc-accent); }
+    :host([${ON}][variant="danger"]) { --sc-line: var(--sc-red); }
+    :host([${ON}][variant="warning"]) { --sc-line: var(--sc-orange); }
+    :host([${ON}][variant="success"]) { --sc-line: var(--sc-green); }
+    :host([${ON}])::after { ${cutEdge("0px")} }
+    :host([${ON}]) .button {
+      border: 1px solid var(--sc-line) !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      color: var(--sc-text) !important;
+      box-shadow: none !important;
+      font-family: var(--sc-font);
+      font-weight: var(--sc-weight-value);
+      transition: none;
+    }
+    :host([${ON}]) .button:focus-visible {
+      outline: 2px solid var(--sc-accent);
+      outline-offset: -4px;
+    }
+  `,
   "ha-map": `
     :host([${ON}]) .leaflet-bar,
     :host([${ON}]) .leaflet-bar a {
@@ -118,11 +214,17 @@ const HOOKS = {
       el.removeAttribute("sc-small");
     }
   },
-  "hui-generic-entity-row": (el, on) => {
-    const state = el.hass?.states?.[el.config?.entity]?.state;
-    el.toggleAttribute("sc-idle", on && state !== undefined && IDLE_STATES.has(String(state).toLowerCase()));
-  },
+  "hui-generic-entity-row": (el, on) => markIdle(el, on, el.config?.entity),
+  "hui-entity-card": (el, on) => markIdle(el, on, el._config?.entity),
+  "hui-tile-card": (el, on) => markIdle(el, on, el._config?.entity),
+  "hui-button-card": (el, on) => markIdle(el, on, el._config?.entity),
 };
+
+// Idle or empty items (off, zero, unknown) fade back.
+function markIdle(el, on, entityId) {
+  const state = entityId ? el.hass?.states?.[entityId]?.state : undefined;
+  el.toggleAttribute("sc-idle", on && state !== undefined && IDLE_STATES.has(String(state).toLowerCase()));
+}
 
 const sizes = new ResizeObserver((entries) => {
   for (const { target } of entries) {

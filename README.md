@@ -114,6 +114,23 @@ To design your dashboard before a real callout, turn on **Demo incidents** (Sett
 
 To preview notifications instead, use the **Send test notification** action.
 
+## Subtle Cyberpunk theme
+
+An optional look for your dashboards: quiet dark tiles with cut corners, the Chakra Petch font and small touches of neon. It changes appearance only. The font is bundled with TurnOut, so nothing loads from Google or any other site.
+
+1. Add this to `configuration.yaml` (with the File editor or Studio Code Server add-on):
+   ```yaml
+   frontend:
+     themes: !include custom_components/turnout/themes/subtle_cyberpunk.yaml
+   ```
+   If you already have a `themes:` line such as `!include_dir_merge_named themes`, copy `custom_components/turnout/themes/subtle_cyberpunk.yaml` into that folder instead.
+2. Restart Home Assistant.
+3. Pick the theme:
+   - **One dashboard:** open it, click **✏️**, click the pencil next to the view name, and set **Theme** to **Subtle Cyberpunk**.
+   - **Everywhere:** your **Profile > Theme**.
+
+It follows light and dark mode. Colours, font sizes and corner cuts all live in the theme file. TurnOut loads a small script that draws the cut corners; it does nothing while any other theme is in use. Map pins keep their round shape.
+
 ## Examples
 
 ### Map card
